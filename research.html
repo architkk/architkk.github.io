@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Research</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Research of Dr. Archit Krishna Kamath: physics-informed learning, vision-based control, robust and nonlinear control, multi-agent control and fault tolerance, with selected work and funded projects.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="blue">
+  <div class="wrap">
+    <a class="name" href="index.html">A. K. Kamath</a>
+    <nav aria-label="Main">
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="tutorials.html">Tutorials</a>
+      <a href="service.html">Service</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<section class="band blue">
+  <div class="wrap stack">
+    <h1>Research</h1>
+    <p class="lead">I develop physics-informed, certifiable learning-based control for autonomous robots and aircraft, from theory to full-scale flight.</p>
+  </div>
+</section>
+
+<section class="band" id="learning">
+  <div class="wrap two">
+    <div class="fig" data-fig="learning"></div>
+    <div class="gap">
+      <h2>Physics-Informed Learning</h2>
+      <p class="lead">Neural networks and Koopman operators trained on both real data and the governing equations.</p>
+      <p>Fully data-driven models need large amounts of labelled data. I add physics-based constraints to the training, using physics-informed neural networks and Koopman operator learning, so that the models need less data and generalise better. The learned models run in real time inside a nonlinear model predictive controller.</p>
+      <p>To my knowledge, this work produced the first in-flight use of physics-informed neural networks in aerial robotics.</p>
+      <p><a href="publications.html#learning">See the <span data-count="learning"></span> papers on this topic</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="vision">
+  <div class="wrap two">
+    <div class="fig" data-fig="vision"></div>
+    <div class="gap">
+      <h2>Vision-Based Control</h2>
+      <p class="lead">Controlling multirotors directly from camera images.</p>
+      <p>My augmented dynamics visual servoing methods relate pixel variations directly to the thrust and torque commands of a multirotor, without inverse Jacobian computations. They address missing depth information, camera uncertainty, target loss and actuator saturation.</p>
+      <p><a href="publications.html#vision">See the <span data-count="vision"></span> papers on this topic</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="robust">
+  <div class="wrap two">
+    <div class="fig" data-fig="robust"></div>
+    <div class="gap">
+      <h2>Robust and Nonlinear Control</h2>
+      <p class="lead">Sliding mode control for uncertain nonlinear systems.</p>
+      <p>I design sliding mode controllers for multirotors that face disturbances and modelling uncertainty, including super-twisting, fast terminal and fractional-order designs. Adaptive laws and disturbance observers support them, and the tracking errors converge in finite time.</p>
+      <p><a href="publications.html#robust">See the <span data-count="robust"></span> papers on this topic</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="agents">
+  <div class="wrap two">
+    <div class="fig" data-fig="agents"></div>
+    <div class="gap">
+      <h2>Multi-Agent Control</h2>
+      <p class="lead">Decentralised control for modular and multi-agent systems.</p>
+      <p>Each module acts as an independent agent and uses information only from its neighbours. With a graph neural network, every module runs the same policy, so modules can be added or removed without redesigning the controller.</p>
+      <p><a href="publications.html#agents">See the <span data-count="agents"></span> papers on this topic</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fault">
+  <div class="wrap two">
+    <div class="fig" data-fig="fault"></div>
+    <div class="gap">
+      <h2>Fault Tolerance</h2>
+      <p class="lead">Keeping multirotors under control when something fails.</p>
+      <p>This work covers the diagnosis of actuator faults with physics-informed networks, and geometric morphing of a hexacopter after a rotor failure.</p>
+      <p><a href="publications.html#fault">See the <span data-count="fault"></span> papers on this topic</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="stack head">
+      <h2>Selected work</h2>
+      <p>Select a picture to enlarge it.</p>
+    </div>
+    <ul class="cards">
+      <li>
+        <button class="pic" type="button" aria-label="Enlarge picture"><img src="images/koopman-neural-operator.png" width="1559" height="596" alt="Block diagram: a Koopman model is trained offline on data and physics losses, then used by a predictive controller on the drone in real time."></button>
+        <p class="when">2026</p>
+        <h3>Physics-informed Koopman neural operator</h3>
+        <p>Learns the visual servoing dynamics of a multirotor and controls it in real time, with the complete system running on board. It reduced training time by 16.81% and improved tracking accuracy by 19.56% compared with conventional alternatives.</p>
+        <p class="quiet small"><a href="https://doi.org/10.1109/TASE.2026.3661115">IEEE Transactions on Automation Science and Engineering</a></p>
+      </li>
+      <li>
+        <button class="pic" type="button" aria-label="Enlarge picture"><img src="images/hexmorph.jpg" width="1157" height="1027" alt="Diagram of a six-rotor drone after one or two rotor failures: a neural network chooses new arm angles, servos sweep the arms, and a sliding mode controller stabilises it."></button>
+        <p class="when">2025</p>
+        <h3>HEXmorph</h3>
+        <p>A hexacopter that sweeps its arms to redistribute thrust after a single or adjacent rotor failure, and maintains a zero-attitude static hover.</p>
+        <p class="quiet small"><a href="https://doi.org/10.1016/j.robot.2025.105047">Robotics and Autonomous Systems</a></p>
+      </li>
+      <li>
+        <button class="pic" type="button" aria-label="Enlarge picture"><img src="images/depth-independent-servoing.png" width="1233" height="964" alt="Two drones at different heights above the same box: the camera image is scaled so that control does not depend on the unknown depth."></button>
+        <p class="when">2025</p>
+        <h3>Depth-independent augmented dynamics visual servoing</h3>
+        <p>Relates pixel variations directly to thrust and torque commands without depth information, using a super-twisting fast terminal sliding mode controller.</p>
+        <p class="quiet small"><a href="https://doi.org/10.1109/TAES.2024.3496418">IEEE Transactions on Aerospace and Electronic Systems</a></p>
+      </li>
+      <li>
+        <button class="pic" type="button" aria-label="Enlarge picture"><img src="images/pinn-visual-servoing.png" width="1492" height="796" alt="Block diagram: a physics-informed neural network learns from the drone and camera, and supplies the model for a predictive controller."></button>
+        <p class="when">2024</p>
+        <h3>Physics-informed visual servoing</h3>
+        <p>A physics-informed neural network that models the uncertainties in the camera and the multirotor. It requires 65% less labelled data than state-of-the-art data-driven methods and handles up to 70% uncertainty in the camera parameters.</p>
+        <p class="quiet small"><a href="https://doi.org/10.1109/TCYB.2024.3413072">IEEE Transactions on Cybernetics</a></p>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="stack head">
+      <h2>Funded projects</h2>
+      <p>My role is given under each project.</p>
+    </div>
+    <ul class="cards">
+      <li>
+        <div class="pic plain">    <canvas id="ladder" role="img" aria-label="Three aircraft of increasing size: 1 kg, 25 kg and 400 kg."></canvas><div class="steps"><div><strong>1 kg</strong><span>First model</span></div><div><strong>25 kg</strong><span>Larger subscale aircraft</span></div><div><strong>400 kg</strong><span>Full-scale aircraft, flown in Germany</span></div></div></div>
+        <p class="when">Sep 2023 to present</p>
+        <h3>Avionics and control for Singapore’s first 400 kg lift-plus-cruise eVTOL</h3>
+        <p>I led the group that set the stability margins, actuator allocation and envelope protection under EASA and CAAS certification constraints. The control and avionics stack runs on an aviation-grade Embention flight controller. It was checked through iron-bird tests, hardware-in-the-loop simulation, ground runs and subscale flights before the full-scale campaign with DLR. <a href="https://www.ntu.edu.sg/news/detail/ntu-s-homegrown-electric-aircraft-takes-off-in-germany">Read NTU’s story about the flights</a></p>
+        <p class="quiet small">A*STAR, Singapore. PI: Prof. Mir Feroskhan, NTU<br>My role: Control and avionics lead. Programme award: S$25 million.</p>
+      </li>
+      <li>
+        <button class="pic" type="button" aria-label="Enlarge picture"><img src="images/parceldrone-module.png" width="1356" height="876" alt="One ParcelDrone module, with labels for its rotor, controller, battery, buckle and steel wires."></button>
+        <p class="when">Jan 2023 to Jun 2024</p>
+        <h3>Modular aerial parcel delivery system</h3>
+        <p>A decentralised controller based on an aggregation graph neural network, in which each propulsion module uses information only from its immediate neighbours. It was validated in flight with reconfigurable module layouts and <a href="https://doi.org/10.1016/j.engappai.2025.113216">published as ParcelDrone</a>. I co-wrote the funding proposal with the PI.</p>
+        <p class="quiet small">A*STAR, Singapore. PI: Prof. Mir Feroskhan, NTU<br>My role: Control law developer. Programme award: S$350,000.</p>
+      </li>
+      <li>
+        <button class="pic" type="button" aria-label="Enlarge picture"><img src="images/pipeline-inspection.png" width="1352" height="879" alt="Block diagram: camera, GPS and inertial sensors feed centreline extraction and GPS-vision scheduling, then a sliding mode controller flies the drone slowly above a buried pipeline."></button>
+        <p class="when">Jun 2016 to Jun 2018</p>
+        <h3>Non-contact monitoring of buried oil and gas pipelines</h3>
+        <p>An autonomous drone that follows the pipeline centreline by camera at low speed, using a sliding mode controller. It switches between GPS-assisted and vision-only tracking where GPS is weak or unavailable, and was validated in extended outdoor flight trials.</p>
+        <p class="quiet small">ADNOC, U.A.E. PI: Prof. Laxmidhar Behera, IIT Kanpur<br>My role: End-to-end system development. Programme award: US$275,000.</p>
+      </li>
+      <li>
+        <button class="pic" type="button" aria-label="Enlarge picture" data-note="Photo enhanced with AI."><img src="images/drone-on-vehicle.jpg" width="1383" height="1135" alt="A drone standing on a landing platform on the roof of a silver car in a field. Photo enhanced with AI."></button>
+        <p class="when">Jan 2017 to Dec 2017</p>
+        <h3>Driver assistance system using a UAV</h3>
+        <p>An autonomous drone that takes off, navigates and lands on a moving vehicle, even under wind disturbance. A custom extended Kalman filter fuses GPS, inertial and vision measurements. This work formed the core of my Master’s thesis, and the sponsor adopted it for continued internal research.</p>
+        <p class="quiet small">Renault Nissan, India. PI: Prof. Laxmidhar Behera, IIT Kanpur<br>My role: Hardware and firmware development. Programme award: US$26,000.<br>Photo enhanced with AI.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p>Get in touch</p>
+      <p class="mail"><a href="mailto:archit.kamath@ntu.edu.sg">archit.kamath@ntu.edu.sg</a></p>
+      <p class="small">School of Mechanical and Aerospace Engineering, Nanyang Technological University, Singapore</p>
+    </div>
+    <div class="links">
+      <a href="https://scholar.google.com/citations?user=pQscgZMAAAAJ&amp;hl=en">Google Scholar</a>
+      <a href="https://orcid.org/0000-0001-7344-2086">ORCID</a>
+      <a href="https://ieeexplore.ieee.org/author/37086937508">IEEE Xplore</a>
+      <a href="https://www.webofscience.com/wos/author/record/JEO-7022-2023">Web of Science</a>
+      <a href="https://www.scopus.com/authid/detail.uri?authorId=57210807593">Scopus</a>
+      <a href="https://www.linkedin.com/in/architkk/">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+<script src="content/publications.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/site.js"></script>
+<script src="js/loops.js"></script>
+</body>
+</html>

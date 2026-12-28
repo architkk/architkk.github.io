@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Publications</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Publications page with a citation growth chart, five picture tiles that filter papers by topic, and a list of journal papers, conference papers and book chapters that can be searched and sorted by year or by citations.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="blue">
+  <div class="wrap">
+    <a class="name" href="index.html">A. K. Kamath</a>
+    <nav aria-label="Main">
+      <a href="research.html">Research</a>
+      <a href="publications.html" aria-current="page">Publications</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="tutorials.html">Tutorials</a>
+      <a href="service.html">Service</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<section class="band blue">
+  <div class="wrap stack">
+    <h1>Publications</h1>
+    <p class="lead"><span data-total="journal">13</span> journal papers, <span data-total="conference">24</span> conference papers and <span data-total="chapter">2</span> book chapters.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap two">
+    <div class="gap">
+      <h2>Citations each year</h2>
+      <div class="counts">
+        <p><strong id="total"></strong> citations</p>
+        <p><strong id="hindex"></strong> h-index</p>
+      </div>
+      <p class="quiet small">From <a href="https://scholar.google.com/citations?user=pQscgZMAAAAJ&amp;hl=en">Google Scholar</a>, <span id="asof"></span></p>
+    </div>
+    <ul class="growth" id="growth"></ul>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="stack head">
+      <h2>All papers</h2>
+      <p>Choose a topic or a keyword to filter the list. A paper can belong to more than one, and a few fall outside these topics. A star marks equal first authors.</p>
+    </div>
+    <ul class="tiles">
+      <li><button type="button" data-topic="learning" aria-pressed="false"><div data-fig="learning"></div><b>Physics-Informed Learning</b><span><span data-count="learning"></span> papers</span></button></li>
+      <li><button type="button" data-topic="vision" aria-pressed="false"><div data-fig="vision"></div><b>Vision-Based Control</b><span><span data-count="vision"></span> papers</span></button></li>
+      <li><button type="button" data-topic="robust" aria-pressed="false"><div data-fig="robust"></div><b>Robust and Nonlinear Control</b><span><span data-count="robust"></span> papers</span></button></li>
+      <li><button type="button" data-topic="agents" aria-pressed="false"><div data-fig="agents"></div><b>Multi-Agent Control</b><span><span data-count="agents"></span> papers</span></button></li>
+      <li><button type="button" data-topic="fault" aria-pressed="false"><div data-fig="fault"></div><b>Fault Tolerance</b><span><span data-count="fault"></span> papers</span></button></li>
+    </ul>
+    <div id="list">
+    <form class="filters" onsubmit="return false">
+      <label for="sort">Sort by<select id="sort"><option value="year">Year, latest first</option><option value="cited">Citations, most first</option></select></label>
+      <label for="type">Type<select id="type"><option value="">All types</option><option value="journal">Journal papers</option><option value="conference">Conference papers</option><option value="chapter">Book chapters</option></select></label>
+      <label for="key">Keyword<select id="key"><option value="">All keywords</option></select></label>
+      <label for="find">Search<input id="find" type="search" placeholder="Title, author, venue or year"></label>
+      <button class="button" id="clear" type="button" hidden>Show all</button>
+    </form>
+    <p class="quiet small" id="shown" role="status" style="margin:14px 0"></p>
+    <div id="papers"></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p>Get in touch</p>
+      <p class="mail"><a href="mailto:archit.kamath@ntu.edu.sg">archit.kamath@ntu.edu.sg</a></p>
+      <p class="small">School of Mechanical and Aerospace Engineering, Nanyang Technological University, Singapore</p>
+    </div>
+    <div class="links">
+      <a href="https://scholar.google.com/citations?user=pQscgZMAAAAJ&amp;hl=en">Google Scholar</a>
+      <a href="https://orcid.org/0000-0001-7344-2086">ORCID</a>
+      <a href="https://ieeexplore.ieee.org/author/37086937508">IEEE Xplore</a>
+      <a href="https://www.webofscience.com/wos/author/record/JEO-7022-2023">Web of Science</a>
+      <a href="https://www.scopus.com/authid/detail.uri?authorId=57210807593">Scopus</a>
+      <a href="https://www.linkedin.com/in/architkk/">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+<script src="content/publications.js"></script>
+<script src="content/citations.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

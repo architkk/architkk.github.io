@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tutorials</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Four interactive lessons in control by Dr. Archit Krishna Kamath: PID tuning, sliding mode control, visual servoing and physics-informed learning.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="blue">
+  <div class="wrap">
+    <a class="name" href="index.html">A. K. Kamath</a>
+    <nav aria-label="Main">
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="tutorials.html" aria-current="page">Tutorials</a>
+      <a href="service.html">Service</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+<section class="band blue">
+  <div class="wrap stack">
+    <h1>Tutorials</h1>
+    <p class="lead">Four short lessons in control. Move the sliders and see what changes.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="stack head">
+      <h2>Tune a controller</h2>
+      <p>A PID controller has to bring a mass to the yellow line and hold it there. At 7 seconds a constant load starts pulling it down. Can you arrive quickly, without ringing, and recover?</p>
+    </div>
+    <div class="lab">
+      <div>
+        <div class="presets" id="presets"></div>
+        <label for="p"><span>Proportional: react to the error now</span><output id="pv" for="p"></output></label><input id="p" type="range" min="0" max="20" step="0.1">
+        <label for="i"><span>Integral: remember past error</span><output id="iv" for="i"></output></label><input id="i" type="range" min="0" max="20" step="0.1">
+        <label for="d"><span>Derivative: slow down in time</span><output id="dv" for="d"></output></label><input id="d" type="range" min="0" max="10" step="0.1">
+        <p id="note" role="status" style="margin-top:16px"></p>
+      </div>
+      <div>
+        <svg id="plot" role="img" aria-label="Response of the mass over twelve seconds compared with the target"></svg>
+        <div class="readout">
+          <p><strong id="over"></strong>overshoot</p>
+          <p><strong id="settle"></strong>to settle within 5%</p>
+          <p><strong id="left"></strong>error at 12 s</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" id="sliding">
+  <div class="wrap">
+    <div class="stack head">
+      <h2>Hold a state on a sliding line</h2>
+      <p>Sliding mode control drives a mass onto the yellow line, where it slides to the target, even though an unknown force pushes it. How much gain is enough, and what does it cost? <a href="publications.html#robust">See my papers on this topic</a></p>
+    </div>
+    <div class="lab" data-lesson="sliding"></div>
+  </div>
+</section>
+<section class="band" id="servoing">
+  <div class="wrap">
+    <div class="stack head">
+      <h2>Steer by what a camera sees</h2>
+      <p>A camera above the ground moves until four points in its image reach the yellow squares. It has to guess how far away they are. What happens when the guess is wrong? <a href="publications.html#vision">See my papers on this topic</a></p>
+    </div>
+    <div class="lab" data-lesson="servoing"></div>
+  </div>
+</section>
+<section class="band" id="physics">
+  <div class="wrap">
+    <div class="stack head">
+      <h2>Learn with an equation</h2>
+      <p>A model learns how a mass on a spring moves from a few noisy measurements of the first four seconds. The yellow curve is the truth. Can the equation of motion fill in the rest? <a href="publications.html#learning">See my papers on this topic</a></p>
+    </div>
+    <div class="lab" data-lesson="physics"></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p>Get in touch</p>
+      <p class="mail"><a href="mailto:archit.kamath@ntu.edu.sg">archit.kamath@ntu.edu.sg</a></p>
+      <p class="small">School of Mechanical and Aerospace Engineering, Nanyang Technological University, Singapore</p>
+    </div>
+    <div class="links">
+      <a href="https://scholar.google.com/citations?user=pQscgZMAAAAJ&amp;hl=en">Google Scholar</a>
+      <a href="https://orcid.org/0000-0001-7344-2086">ORCID</a>
+      <a href="https://ieeexplore.ieee.org/author/37086937508">IEEE Xplore</a>
+      <a href="https://www.webofscience.com/wos/author/record/JEO-7022-2023">Web of Science</a>
+      <a href="https://www.scopus.com/authid/detail.uri?authorId=57210807593">Scopus</a>
+      <a href="https://www.linkedin.com/in/architkk/">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+<script src="js/tuner.js"></script>
+<script src="js/lessons.js"></script>
+</body>
+</html>
