@@ -47,8 +47,12 @@
     tiles.forEach(b => b.addEventListener('click', () => pick(topic === b.dataset.topic ? '' : b.dataset.topic)));
     $('papers').addEventListener('click', e => { const k = e.target.closest('[data-key]'); if (k) { $('key').value = k.dataset.key; show(); $('list').scrollIntoView(); return; } const a = e.target.closest('[data-topic]'); if (a) { e.preventDefault(); pick(a.dataset.topic); $('list').scrollIntoView(); } });
     $('clear').addEventListener('click', () => { $('find').value = $('type').value = $('key').value = ''; pick(''); });
-    addEventListener('hashchange', () => pick(location.hash.slice(1)));
-    pick(location.hash.slice(1));
+    /* Links such as publications.html#vision filter the list and open the page at it */
+    const open = () => { pick(location.hash.slice(1)); if (topic) $('list').scrollIntoView(); };
+    addEventListener('hashchange', open);
+    open();
+    /* Once more when fonts are in, unless this is a reload or the Back button */
+    addEventListener('load', () => { if (topic && performance.getEntriesByType('navigation')[0]?.type === 'navigate') $('list').scrollIntoView(); });
   }
 
   /* Citation growth */
